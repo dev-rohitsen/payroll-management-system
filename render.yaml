@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: payroll-management-system
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /admin/login.php
+    envVars:
+      - key: CF_ACCOUNT_ID
+        value: f8fcd50e9943a75283fb7cd69d0b7c30
+      - key: CF_D1_DATABASE_ID
+        value: 64f7ba71-0f68-47ae-ad0e-bfaf0b6cd2f1
+      - key: CF_D1_DATABASE_NAME
+        value: pms
+      - key: CF_API_TOKEN
+        sync: false
